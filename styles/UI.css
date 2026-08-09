@@ -1,0 +1,345 @@
+/*
+=====================================================
+VARIABLES
+=====================================================
+*/
+
+:root {
+    --primary:        #13294B;
+    --primary-light:  #1d4179;
+    --secondary:      #fcc332;
+    --white:          #ffffff;
+    --text:           #e9edf5;
+    --danger:         #e63946;
+    --shadow:         0 8px 30px rgba(0, 0, 0, .18);
+    --transition:     .3s ease;
+}
+
+/*
+=====================================================
+RESET
+=====================================================
+*/
+
+* {
+    margin:     0;
+    padding:    0;
+    box-sizing: border-box;
+}
+
+a {
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+/*
+=====================================================
+NAVBAR
+=====================================================
+*/
+
+.navbar {
+    position:        sticky;
+    top:             0;
+    width:           100%;
+    z-index:         1000;
+    background:      rgba(19, 41, 75, .96);
+    backdrop-filter: blur(12px);
+    border-bottom:   1px solid rgba(255, 255, 255, .08);
+    box-shadow:      var(--shadow);
+}
+
+.navbar-container {
+    max-width:       1400px;
+    margin:          auto;
+    height:          90px;
+    display:         flex;
+    align-items:     center;
+    justify-content: space-between;
+    padding:         0 2rem;
+}
+
+/*
+=====================================================
+LOGO
+=====================================================
+*/
+
+.logo {
+    display:    flex;
+    align-items: center;
+    transition: var(--transition);
+}
+
+.logo:hover {
+    transform: scale(1.03);
+}
+
+/*
+=====================================================
+MENÚ DESKTOP
+=====================================================
+*/
+
+.desktop-menu {
+    display:     flex;
+    align-items: center;
+    gap:         2.2rem;
+}
+
+.desktop-menu a {
+    position:   relative;
+    color:      var(--white);
+    font-size:  1rem;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.desktop-menu a::after {
+    content:       "";
+    position:      absolute;
+    left:          0;
+    bottom:        -10px;
+    width:         0;
+    height:        3px;
+    border-radius: 10px;
+    background:    var(--secondary);
+    transition:    var(--transition);
+}
+
+.desktop-menu a:hover {
+    color: var(--secondary);
+}
+
+.desktop-menu a:hover::after {
+    width: 100%;
+}
+
+/*
+=====================================================
+LINK ACTIVO
+=====================================================
+*/
+
+.active-link {
+    color: var(--secondary) !important;
+}
+
+.active-link::after {
+    width: 100% !important;
+}
+
+/*
+=====================================================
+ACCIONES
+=====================================================
+*/
+
+.actions {
+    display:     flex;
+    align-items: center;
+    gap:         1rem;
+}
+
+/*
+=====================================================
+BOTÓN EN VIVO
+=====================================================
+*/
+
+.live-btn {
+    border:        none;
+    background:    var(--danger);
+    color:         white;
+    padding:       .8rem 1.3rem;
+    border-radius: 999px;
+    font-size:     .9rem;
+    font-weight:   700;
+    cursor:        pointer;
+    transition:    var(--transition);
+}
+
+.live-btn:hover {
+    transform:  translateY(-2px);
+    box-shadow: 0 5px 15px rgba(230, 57, 70, .45);
+}
+
+/*
+=====================================================
+BOTÓN MOBILE (hamburguesa)
+=====================================================
+*/
+
+.mobile-btn {
+    display:    none;
+    border:     none;
+    background: none;
+    color:      white;
+    cursor:     pointer;
+    transition: var(--transition);
+}
+
+.mobile-btn svg {
+    width:  34px;
+    height: 34px;
+}
+
+.mobile-btn:hover {
+    color:     var(--secondary);
+    transform: rotate(90deg);
+}
+
+/*
+=====================================================
+MENÚ MOBILE
+=====================================================
+*/
+
+.mobile-menu {
+    position:       fixed;
+    top:            90px;
+    left:           0;
+    width:          100%;
+    background:     var(--primary);
+    display:        flex;
+    flex-direction: column;
+    overflow:       hidden;
+    max-height:     0;
+    transition:     max-height .35s ease;
+    box-shadow:     0 15px 30px rgba(0, 0, 0, .25);
+    z-index:        999;
+}
+
+.mobile-menu.active {
+    max-height: 600px;
+}
+
+.mobile-menu a {
+    position:    relative;
+    color:       white;
+    padding:     1.2rem 2rem;
+    font-size:   1rem;
+    font-weight: 600;
+    transition:  var(--transition);
+}
+
+.mobile-menu a::after {
+    content:    "";
+    position:   absolute;
+    left:       2rem;
+    bottom:     12px;
+    width:      0;
+    height:     3px;
+    background: var(--secondary);
+    transition: var(--transition);
+}
+
+.mobile-menu a:hover {
+    color:      var(--secondary);
+    background: rgba(255, 255, 255, .05);
+}
+
+.mobile-menu a:hover::after {
+    width: calc(100% - 4rem);
+}
+
+/*
+=====================================================
+LINK ACTIVO — MOBILE
+=====================================================
+*/
+
+.mobile-menu .active-link {
+    color:      var(--secondary);
+    background: rgba(255, 255, 255, .05);
+}
+
+.mobile-menu .active-link::after {
+    width: calc(100% - 4rem);
+}
+
+/*
+=====================================================
+BOTÓN EN VIVO — MOBILE (dentro del menú)
+=====================================================
+*/
+
+.mobile-live {
+    margin: 1.5rem 2rem 2rem;
+}
+
+/*
+=====================================================
+RESPONSIVE — TABLET (≤ 992px)
+=====================================================
+*/
+
+@media (max-width: 992px) {
+
+    .desktop-menu {
+        display: none;
+    }
+
+    .live-btn {
+        display: none;
+    }
+
+    .mobile-btn {
+        display: block;
+    }
+
+    .navbar-container {
+        padding: 0 1.2rem;
+    }
+}
+
+/*
+=====================================================
+RESPONSIVE — MÓVIL MEDIO (≤ 768px)
+=====================================================
+*/
+
+@media (max-width: 768px) {
+
+    .navbar-container {
+        height: 80px;
+    }
+
+    .mobile-menu {
+        top: 80px;
+    }
+
+    .logo img {
+        width:  130px;
+        height: auto;
+    }
+}
+
+/*
+=====================================================
+RESPONSIVE — MÓVIL PEQUEÑO (≤ 480px)
+=====================================================
+*/
+
+@media (max-width: 480px) {
+
+    .navbar-container {
+        padding: 0 1rem;
+    }
+
+    .mobile-menu a {
+        padding: 1rem 1.3rem;
+    }
+
+    .mobile-menu a::after {
+        left: 1.3rem;
+    }
+
+    .mobile-menu .active-link::after,
+    .mobile-menu a:hover::after {
+        width: calc(100% - 2.6rem);
+    }
+}

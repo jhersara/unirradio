@@ -1,0 +1,182 @@
+/*
+=====================================================
+BARRA FLOTANTE DEL REPRODUCTOR
+=====================================================
+Mismo color/estilo que el NavBar (rgba(19,41,75,.96) + blur),
+fija en la parte inferior para que nunca se pierda de vista
+mientras se navega el sitio.
+*/
+
+.player-bar {
+    position:        fixed;
+    left:            0;
+    right:           0;
+    bottom:          0;
+    z-index:         1000;
+    height:          var(--player-height, 72px);
+    display:         flex;
+    align-items:     center;
+    justify-content: space-between;
+    gap:             1rem;
+    padding:         0 1.4rem;
+    background:      rgba(19, 41, 75, .96);
+    backdrop-filter: blur(12px);
+    border-top:      1px solid rgba(255, 255, 255, .08);
+    box-shadow:      0 -8px 30px rgba(0, 0, 0, .25);
+}
+
+/*
+=====================================================
+INFO DEL CANAL ACTUAL
+=====================================================
+*/
+
+.player-info {
+    display:     flex;
+    align-items: center;
+    gap:         .7rem;
+    min-width:   0;
+    flex:        1 1 auto;
+}
+
+.player-logo {
+    position:      relative;
+    flex-shrink:   0;
+    width:         42px;
+    height:        42px;
+    border-radius: 50%;
+    overflow:      hidden;
+    border:        1px solid rgba(255, 255, 255, .18);
+}
+
+.player-logo-ring {
+    position:      absolute;
+    inset:         -3px;
+    border-radius: 50%;
+    border:        2px solid transparent;
+    border-top-color: var(--secondary, #fcc332);
+    animation:     player-spin .9s linear infinite;
+}
+
+@keyframes player-spin {
+    to { transform: rotate(360deg); }
+}
+
+.player-text {
+    display:        flex;
+    flex-direction: column;
+    min-width:      0;
+}
+
+.player-station {
+    color:         var(--white, #fff);
+    font-size:     .85rem;
+    font-weight:   700;
+    white-space:   nowrap;
+    overflow:      hidden;
+    text-overflow: ellipsis;
+}
+
+.player-status {
+    display:        flex;
+    align-items:    center;
+    gap:            .35rem;
+    font-size:      .72rem;
+    color:          rgba(233, 237, 245, .6);
+    white-space:    nowrap;
+    overflow:       hidden;
+    text-overflow:  ellipsis;
+}
+
+.player-status.is-error {
+    color: #ff9b9b;
+}
+
+.player-live-dot {
+    width:         6px;
+    height:        6px;
+    border-radius: 50%;
+    background:    var(--danger, #e63946);
+    flex-shrink:   0;
+    animation:     player-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes player-pulse {
+    0%, 100% { opacity: 1;  transform: scale(1); }
+    50%      { opacity: .4; transform: scale(.75); }
+}
+
+/*
+=====================================================
+CONTROLES
+=====================================================
+*/
+
+.player-controls {
+    display:     flex;
+    align-items: center;
+    gap:         .5rem;
+    flex-shrink: 0;
+}
+
+.player-btn-ghost {
+    width:           36px;
+    height:          36px;
+    border-radius:   50%;
+    border:          none;
+    background:      transparent;
+    color:           rgba(255, 255, 255, .85);
+    display:         flex;
+    align-items:     center;
+    justify-content: center;
+    cursor:          pointer;
+    transition:      background var(--transition, .3s ease), color var(--transition, .3s ease), transform var(--transition, .3s ease);
+}
+
+.player-btn-ghost:hover {
+    background: rgba(255, 255, 255, .1);
+    color:      var(--secondary, #fcc332);
+    transform:  scale(1.08);
+}
+
+.player-btn-main {
+    width:           46px;
+    height:          46px;
+    border-radius:   50%;
+    border:          none;
+    background:      var(--white, #fff);
+    color:           var(--primary, #13294B);
+    display:         flex;
+    align-items:     center;
+    justify-content: center;
+    cursor:          pointer;
+    box-shadow:      0 4px 14px rgba(0, 0, 0, .3);
+    transition:      transform var(--transition, .3s ease), background var(--transition, .3s ease), box-shadow var(--transition, .3s ease);
+}
+
+.player-btn-main:hover {
+    transform:  scale(1.06);
+    background: var(--secondary, #fcc332);
+}
+
+.player-btn-main.is-busy {
+    animation: player-breathe 1.2s ease-in-out infinite;
+}
+
+@keyframes player-breathe {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: .55; }
+}
+
+/*
+=====================================================
+RESPONSIVE
+=====================================================
+*/
+
+@media (max-width: 640px) {
+    .player-bar    { padding: 0 .9rem; gap: .6rem; }
+    .player-text   { display: none; }
+    .player-hide-sm { display: none; }
+    .player-btn-main { width: 42px; height: 42px; }
+}

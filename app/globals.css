@@ -1,13 +1,22 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  --background:     #03060f;
+  --foreground:     #e9edf5;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Paleta compartida de la marca (misma que styles/UI.css) */
+  --primary:        #13294B;
+  --primary-light:  #1d4179;
+  --secondary:      #fcc332;
+  --white:          #ffffff;
+  --text:           #e9edf5;
+  --danger:         #e63946;
+  --shadow:         0 8px 30px rgba(0, 0, 0, .18);
+  --transition:     .3s ease;
+
+  /* Alto de la barra flotante del reproductor (styles/player.css).
+     Se usa en el padding-bottom del body para que ninguna pagina
+     quede tapada por la barra, sin tener que acordarse de dejar
+     espacio manualmente en cada seccion. */
+  --player-height:  72px;
 }
 
 html {
@@ -26,9 +35,11 @@ body {
   flex-direction: column;
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-poppins), "Poppins", Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* deja siempre libre el alto de la barra flotante del reproductor */
+  padding-bottom: var(--player-height);
 }
 
 * {
@@ -42,8 +53,23 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Respeta la preferencia de movimiento reducido del usuario */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
